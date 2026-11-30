@@ -23,6 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # bot-api, which the contract depends on (2026-11-29): installed before it.
+      - name: Check out botmaker-bot-api
+        uses: actions/checkout@v7
+        with:
+          repository: BotMakerDev/botmaker-bot-api
+          path: .deps/botmaker-bot-api
+
       - name: Check out botmaker-studio-api
         uses: actions/checkout@v7
         with:
@@ -51,6 +58,7 @@ jobs:
       - name: Install the parent and its two upstreams (their main -SNAPSHOT)
         run: |
           source .github/mvn-retry.sh
+          mvn_retry mvn -B -f .deps/botmaker-bot-api/pom.xml install -DskipTests
           mvn_retry mvn -B -f .deps/botmaker-studio-api/pom.xml install -DskipTests
           mvn_retry mvn -B -f .deps/botmaker-plugin-toolkit/pom.xml install -DskipTests
           mvn_retry mvn -B -f .deps/botmaker-plugin-parent/pom.xml install
