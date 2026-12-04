@@ -83,8 +83,8 @@ do not need.
 
 - `api/GreetValue` — the plugin's mark (`@ManagedMarker`), with one enum constant per value.
 - `plugin/values/ExampleValues` — `WELCOME`, a parameter Studio writes as a method of the bot's `Greetings`
-  group when the bot adds the plugin, under `params/<groupId>/<artifactId>/` (private to each computer; its
-  starting copy under `starting-params/` is committed). The Parameters window edits it with the greeting's
+  group when the bot adds the plugin, under `params/<groupId>/<artifactId>/` (committed with the bot; a user's own
+  values are kept on their computer). The Parameters window edits it with the greeting's
   editor, and the bot reads it as Java, `new Greetings().welcome()`. `.values(ExampleValues.class)` takes what
   the class's `values()` lists.
 

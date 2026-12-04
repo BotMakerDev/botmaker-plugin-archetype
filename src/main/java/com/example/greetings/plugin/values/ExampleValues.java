@@ -13,8 +13,8 @@ import java.util.List;
  *
  * <p>When a bot adds this plugin, Studio writes the parameter {@code WELCOME} declares as a method of the bot's
  * group {@code Greetings}, marked {@code @GreetValue(GreetValue.Id.WELCOME)}, in its package
- * {@code params.<groupId>.<artifactId>} — private to each computer, with a committed starting copy under
- * {@code starting-params/}. The Parameters window then edits it with the greeting's own editor, and the bot reads
+ * {@code params.<groupId>.<artifactId>}. The Parameters window then edits it with the greeting's own editor, and the
+ * bot reads
  * it as plain Java:
  *
  * <pre>{@code

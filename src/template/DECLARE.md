@@ -194,8 +194,8 @@ The steps are, in order:
 
 The bot reads the value as plain Java, `new Greetings().welcome()`. Studio writes the `@Param` class `Greetings`
 in the bot's package `params.<your groupId>.<your artifactId>`, each made one package name: lower-cased, every
-character a package name cannot hold made `_`. That folder is private to each computer; its starting copy under
-`starting-params/` is committed. This is why the contract is a `compile` dependency in
+character a package name cannot hold made `_`. That folder is committed with the bot; a user's own values are kept
+on their computer, outside it. This is why the contract is a `compile` dependency in
 `pom.xml`: the bot's code carries `@GreetValue` and `@Param`.
 
 A parameter is one of three shapes. Pick by who changes the value; each entry point ends in its own type:
