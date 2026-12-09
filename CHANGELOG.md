@@ -5,6 +5,13 @@ All notable changes to `botmaker-plugin-archetype`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this module uses
 [semantic versioning](https://semver.org/). `release.sh` refuses to cut a version with no section here.
 
+## [Unreleased]
+
+### Changed
+
+- The example and the template pages keep no `starting-params/` copy: a parameter's value lives in `params/` alone.
+- CI installs botmaker-bot-api before the contract, which depends on it.
+
 ## [0.13.0] — 2026-11-30
 
 ### Changed
