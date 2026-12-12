@@ -9,6 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- The example's `Greeting` has no `@Link` (2026-12-12): the parent's build records its calls, so any public method
+  answering a `Greeting` is a link. `DECLARE.md` and the README say links are never declared.
+
 - The example and the template pages keep no `starting-params/` copy: a parameter's value lives in `params/` alone.
 - CI installs botmaker-bot-api before the contract, which depends on it.
 

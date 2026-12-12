@@ -51,19 +51,18 @@ public record Greeting(String who, int times) {
     }
 
     /**
-     * This greeting, said {@code times} times. {@link Link} tells the host to chain it after the factory, paired
-     * with {@link #times()} by name and type; the host leaves it out while it is the factory's own 1.
+     * This greeting, said {@code times} times: a link, because it is public and answers a {@code Greeting}. A
+     * helper that answers one but is no link of a bot's chain belongs out of {@code api}, or private.
      */
-    @Link
     public Greeting times(int times) {
         return new Greeting(who, times);
     }
 }
 ```
 
-`@Link` is `com.botmaker.plugin.api.value.Link`, from the contract, which `api/` may import because the contract
-is a `compile` dependency. A bot writes one as `Greeting.to("world")`, or `Greeting.to("world").times(3)`. Its one
-declaration,
+A bot writes one as `Greeting.to("world")`, or `Greeting.to("world").times(3)`. The link needs no mark: the parent
+weaves your classes when they compile, so every greeting records the calls that made it, and the host reads and
+edits a bot's chain by calling those methods. Its one declaration,
 `plugin/types/ExampleTypes.java`:
 
 ```java
@@ -85,15 +84,14 @@ Each step offers only what may come next, so the compiler walks you through a ne
 
 - **Each factory parameter is read by the accessor of the same name and type.** `to(String who)` is read by
   `who()`. A `boolean` one may be read by `isX()`. The parent compiles with `-parameters`, which keeps the names.
-- **Each method marked `@Link` is chained after the factory.** `times(int)` pairs with `times()`. A `@Link` with
-  no parameter is a flag, paired with `boolean isX()`. The host writes a link only when it changes the value, so
-  `Greeting.to("world")` stays as short as that.
+- **Links are not declared.** Every public method answering a `Greeting` is a link, of any arity. An edit in
+  Studio changes the bot's chain in place: comments and the calls it did not touch stay as written.
 - **A name with no partner is refused when the class is first read.** That happens in `ExamplePluginTest`, before
   any bot sees it.
 
-For a type that is not yours, such as a JDK class, there are no `@Link`s or parameter names to read. The same
-applies to a pair whose names differ. Name the accessors yourself then:
-`writtenAs(LocalDate::of, LocalDate::getYear, …)`, and `.with(Owner::wither, Owner::part)` for a link.
+For a type that is not yours, such as a JDK class, there are no parameter names to read and nothing is woven. The
+same applies to a pair whose names differ. Name the accessors yourself then:
+`writtenAs(LocalDate::of, LocalDate::getYear, …)`.
 A class written by several factories is declared once per factory. The host writes a value with the one that
 builds it back equal.
 

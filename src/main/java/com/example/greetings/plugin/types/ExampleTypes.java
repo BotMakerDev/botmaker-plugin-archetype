@@ -20,17 +20,19 @@ import java.util.List;
  *       fills in itself is no declaration here, its method in {@code api} carries {@code @Fills});</li>
  *   <li>{@code editor(…)} — how a person edits one, then optionally {@code preview(…)};</li>
  *   <li>{@code writtenAs…} — how its Java is written: {@code writtenAs(Owner::factory)} for a factory call, as
- *       here, each parameter read by the accessor of the same name and type, then each method marked
- *       {@code @Link} chained after it; {@code writtenAsRecord()} for a record's constructor;
+ *       here, each parameter read by the accessor of the same name and type; {@code writtenAsRecord()} for a
+ *       record's constructor;
  *       {@code writtenAsEach(…)} for a varargs call; {@code writtenAsConstant()} for an enum;
  *       {@code writtenAsLiteral()} for text or a number.</li>
  * </ol>
  *
  * <p>The names are the declaration: the plugin is compiled with {@code -parameters} (the parent sets it), and a
- * factory parameter or a {@code @Link} with no accessor to pair with is refused when this class is first read —
- * by {@code ExamplePluginTest}, before any bot sees it. For a type that is not yours (a JDK class) or a pair whose
- * names differ, name the accessors yourself: {@code writtenAs(LocalDate::of, LocalDate::getYear, …)}, and
- * {@code .with(Owner::wither, Owner::part)} for a link.
+ * factory parameter with no accessor to pair with is refused when this class is first read — by
+ * {@code ExamplePluginTest}, before any bot sees it. For a type that is not yours (a JDK class) or a pair whose
+ * names differ, name the accessors yourself: {@code writtenAs(LocalDate::of, LocalDate::getYear, …)}.
+ *
+ * <p>Links after the factory ({@code .times(3)}) are never declared: the parent weaves this plugin's classes so
+ * each value records the calls that built it, and the host edits a bot's chain by those calls.
  *
  * <p>Nothing here parses or prints Java — the host does, from the parts — which is why a quote inside
  * {@code who} cannot break a bot. {@code botmaker plugin validate} checks that {@code build(components(v))}

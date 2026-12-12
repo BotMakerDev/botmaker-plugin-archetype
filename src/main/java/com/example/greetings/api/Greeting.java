@@ -1,7 +1,5 @@
 package com.example.greetings.api;
 
-import com.botmaker.plugin.api.value.Link;
-
 /**
  * <b>Level 1, a value type:</b> a value this plugin owns, who to greet and how many times.
  *
@@ -16,8 +14,9 @@ import com.botmaker.plugin.api.value.Link;
  *
  * <p>That line is the whole of how a greeting is stored. It is Java in the bot's own source, so a rename
  * javac can see fails the build naming the file, and there is no id and no text format to keep stable.
- * What must stay stable is what the host reads back: the factory {@link #to} and the link {@link #times(int)},
- * which {@code ExampleTypes.GREETING} declares with {@code writtenAs(Greeting::to)}.
+ * What must stay stable is what the host reads back: the factory {@link #to} and the link {@link #times(int)}.
+ * Neither is declared: the parent's build records the calls that made each greeting, and the host reads and
+ * writes a bot's chain by calling them. Any public method answering a {@code Greeting} is a link.
  */
 public record Greeting(String who, int times) {
 
@@ -30,10 +29,9 @@ public record Greeting(String who, int times) {
     }
 
     /**
-     * This greeting, said {@code times} times. {@link Link} tells the host to chain it after the factory, paired
-     * with {@link #times()} by name and type; the host leaves it out while it is the factory's own 1.
+     * This greeting, said {@code times} times: a link, because it is public and answers a {@code Greeting}. A
+     * helper that answers one but is no link of a bot's chain belongs out of {@code api}, or private.
      */
-    @Link
     public Greeting times(int times) {
         return new Greeting(who, times);
     }
