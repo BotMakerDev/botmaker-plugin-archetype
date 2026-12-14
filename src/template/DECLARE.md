@@ -60,9 +60,8 @@ public record Greeting(String who, int times) {
 }
 ```
 
-A bot writes one as `Greeting.to("world")`, or `Greeting.to("world").times(3)`. The link needs no mark: the parent
-weaves your classes when they compile, so every greeting records the calls that made it, and the host reads and
-edits a bot's chain by calling those methods. Its one declaration,
+A bot writes one as `Greeting.to("world")`, or `Greeting.to("world").times(3)`. The link needs no mark: the host reads a
+bot's chain by calling those methods, and edits it as the bot wrote it, call by call. Its one declaration,
 `plugin/types/ExampleTypes.java`:
 
 ```java
@@ -89,7 +88,7 @@ Each step offers only what may come next, so the compiler walks you through a ne
 - **A name with no partner is refused when the class is first read.** That happens in `ExamplePluginTest`, before
   any bot sees it.
 
-For a type that is not yours, such as a JDK class, there are no parameter names to read and nothing is woven. The
+For a type that is not yours, such as a JDK class, there are no parameter names to read. The
 same applies to a pair whose names differ. Name the accessors yourself then:
 `writtenAs(LocalDate::of, LocalDate::getYear, …)`.
 A class written by several factories is declared once per factory. The host writes a value with the one that

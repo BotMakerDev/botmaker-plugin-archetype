@@ -5,8 +5,6 @@ import com.example.greetings.api.Greeting;
 import com.example.greetings.plugin.editors.ExampleEditors;
 import com.example.greetings.plugin.types.ExampleTypes;
 import com.example.greetings.plugin.values.ExampleValues;
-import com.botmaker.bot.chains.Call;
-import com.botmaker.bot.chains.Chains;
 import com.botmaker.plugin.api.catalog.PaletteCatalog;
 import com.botmaker.plugin.api.slot.SlotEditor;
 import com.botmaker.plugin.api.source.ManagedParam;
@@ -80,30 +78,28 @@ class ExamplePluginTest {
     }
 
     /**
-     * The host writes a greeting by the calls that made it and reads it back by running them again, so a
-     * value that did not survive this would be rewritten every time a bot is saved. A value with no calls
-     * is written by its factory's parts, read back through {@code build}. {@code botmaker plugin validate}
-     * asks the same question of every type a plugin declares.
+     * The host writes a greeting your code built by its factory's parts and reads it back through
+     * {@code build}, so a value that did not survive this would be rewritten every time a bot is saved.
+     * {@code botmaker plugin validate} asks the same question of every type a plugin declares.
      */
     @Test
     void a_greeting_survives_being_taken_apart_and_put_back() {
         var type = ExampleTypes.GREETING;
         Greeting fresh = type.fresh();
         assertEquals(fresh, type.build(type.components(fresh)));
-
-        Greeting thrice = Greeting.to("it's \"quoted\"").times(3);
-        assertEquals(thrice, Chains.replay(Chains.of(thrice).orElseThrow()).orElseThrow());
+        Greeting quoted = Greeting.to("it's \"quoted\"");
+        assertEquals(quoted, type.build(type.components(quoted)));
     }
 
     /**
      * {@code writtenAs(Greeting::to)} names no part: {@code who} is read by {@code who()}. The link
-     * {@code times(int)} is not declared: the woven build records it, so a greeting knows the calls that made it.
+     * {@code times(int)} is not declared: the host edits it where the bot wrote it, and refuses to write a
+     * greeting your code built with it, which the factory alone would build without.
      */
     @Test
-    void a_greeting_is_written_by_its_factory_and_its_link() {
+    void a_greeting_is_written_by_its_factory_and_its_link_is_the_bots() {
         assertEquals("to", ExampleTypes.GREETING.factory().getName());
-        assertEquals(List.of("to", "times"), Chains.of(Greeting.to("world").times(2)).orElseThrow().stream()
-                .map(call -> call instanceof Call.Invoked invoked ? invoked.method().getName() : "?").toList());
+        assertFalse(ExampleTypes.GREETING.rebuilds(Greeting.to("world").times(2)));
     }
 
     /**

@@ -31,8 +31,9 @@ import java.util.List;
  * {@code ExamplePluginTest}, before any bot sees it. For a type that is not yours (a JDK class) or a pair whose
  * names differ, name the accessors yourself: {@code writtenAs(LocalDate::of, LocalDate::getYear, …)}.
  *
- * <p>Links after the factory ({@code .times(3)}) are never declared: the parent weaves this plugin's classes so
- * each value records the calls that built it, and the host edits a bot's chain by those calls.
+ * <p>Links after the factory ({@code .times(3)}) are never declared: the host reads a bot's chain by calling them and
+ * edits it as the bot wrote it, call by call. A greeting your code builds with a link is no part of the factory, so
+ * the host refuses to write it rather than drop the link.
  *
  * <p>Nothing here parses or prints Java — the host does, from the parts — which is why a quote inside
  * {@code who} cannot break a bot. {@code botmaker plugin validate} checks that {@code build(components(v))}
