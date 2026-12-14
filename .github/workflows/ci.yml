@@ -8,7 +8,7 @@ name: CI
 # `mvn verify` also zips the `template` artifact botmaker-cli bundles; botmaker-cli's PluginTemplateTest
 # renames, compiles, loads and validates that copy.
 #
-# The parent and the two upstreams it pins are built from source, not resolved from JitPack: each is pinned at
+# The parent and the upstreams it pins are built from source, not resolved from JitPack: each is pinned at
 # its main -SNAPSHOT, which nothing publishes. The parent's relativePath names the umbrella's sibling, absent
 # here, so Maven finds it in ~/.m2.
 
@@ -48,6 +48,19 @@ jobs:
           repository: BotMakerDev/botmaker-plugin-parent
           path: .deps/botmaker-plugin-parent
 
+      # java and plugin-host, which the tests use and the parent manages (2026-12-14): host builds on java.
+      - name: Check out botmaker-java
+        uses: actions/checkout@v7
+        with:
+          repository: BotMakerDev/botmaker-java
+          path: .deps/botmaker-java
+
+      - name: Check out botmaker-plugin-host
+        uses: actions/checkout@v7
+        with:
+          repository: BotMakerDev/botmaker-plugin-host
+          path: .deps/botmaker-plugin-host
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -55,12 +68,14 @@ jobs:
           cache: maven
 
       # RETRIED — Maven Central answers 429 to GitHub-hosted runners; see .github/mvn-retry.sh.
-      - name: Install the parent and its two upstreams (their main -SNAPSHOT)
+      - name: Install the parent and its upstreams (their main -SNAPSHOT)
         run: |
           source .github/mvn-retry.sh
           mvn_retry mvn -B -f .deps/botmaker-bot-api/pom.xml install -DskipTests
           mvn_retry mvn -B -f .deps/botmaker-studio-api/pom.xml install -DskipTests
           mvn_retry mvn -B -f .deps/botmaker-plugin-toolkit/pom.xml install -DskipTests
+          mvn_retry mvn -B -f .deps/botmaker-java/pom.xml install -DskipTests
+          mvn_retry mvn -B -f .deps/botmaker-plugin-host/pom.xml install -DskipTests
           mvn_retry mvn -B -f .deps/botmaker-plugin-parent/pom.xml install
 
       - name: Build and test
