@@ -15,7 +15,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@code DECLARE.md} quotes this plugin's source: each {@code ```java} block must appear, line for line, in one
- * file under {@code src/main/java}, so an edit to the example that the page does not follow fails here. Lines
+ * file under {@code src/main/java} or {@code src/test/java}, so an edit to the example that the page does not follow
+ * fails here. Lines
  * are compared stripped and blank lines skipped, so a quote may be dedented. A block fenced {@code ```java sdk}
  * quotes another project and is not checked.
  *
@@ -25,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class DeclareDocTest {
 
     private static final Path DOC = Path.of("src/template/DECLARE.md");
-    private static final Path SOURCES = Path.of("src/main/java");
+    private static final Path SOURCES = Path.of("src");
 
     @Test
     void every_java_quote_is_in_the_source() throws IOException {

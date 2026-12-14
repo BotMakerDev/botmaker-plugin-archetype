@@ -15,8 +15,8 @@ package com.example.greetings.api;
  * <p>That line is the whole of how a greeting is stored. It is Java in the bot's own source, so a rename
  * javac can see fails the build naming the file, and there is no id and no text format to keep stable.
  * What must stay stable is what the host reads back: the factory {@link #to} and the link {@link #times(int)}.
- * Neither is declared: the parent's build records the calls that made each greeting, and the host reads and
- * writes a bot's chain by calling them. Any public method answering a {@code Greeting} is a link.
+ * The link is not declared: the host reads a bot's chain by calling these methods, and an editor edits it call by
+ * call, as the bot wrote it ({@code GreetingEditor}). Any public method answering a {@code Greeting} is a link.
  */
 public record Greeting(String who, int times) {
 

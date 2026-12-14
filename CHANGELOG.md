@@ -12,6 +12,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Nothing is woven (2026-12-14): the host reads a bot's `Greeting.to("x").times(3)` by calling its methods and edits
   it as written. A greeting your code builds with a link is no part of the factory, so the host refuses to write it;
   the example's test says so.
+- `GreetingEditor` edits the greeting as the bot wrote it (2026-12-14): `ctx.expression(Greeting.class)`, then
+  `made(Greeting::to, …)`, so a `.times(2)` or comment the bot wrote stays. `GreetingEditorTest` checks the edit
+  with plugin-host's `Exprs`, which the pom declares at the parent's `test` scope. `DECLARE.md` quotes both.
 
 - The example's `Greeting` has no `@Link` (2026-12-12): the parent's build records its calls, so any public method
   answering a `Greeting` is a link. `DECLARE.md` and the README say links are never declared.

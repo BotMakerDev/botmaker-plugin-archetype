@@ -97,6 +97,22 @@
             <artifactId>javafx-controls</artifactId>
         </dependency>
 
+        <!--
+          What GreetingEditorTest reads a greeting's Java with and writes the edit back with, as Studio would
+          (plugin-host's Exprs), and the host behind Expr.of (botmaker-java). The parent pins their versions.
+          `test` only: your plugin's own code never names them, and Studio is the host at run time.
+        -->
+        <dependency>
+            <groupId>com.github.BotMakerDev</groupId>
+            <artifactId>botmaker-plugin-host</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.github.BotMakerDev</groupId>
+            <artifactId>botmaker-java</artifactId>
+            <scope>test</scope>
+        </dependency>
+
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>

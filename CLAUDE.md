@@ -17,7 +17,8 @@ test caught it, Velocity ate every `##` heading, and the jar could not carry a `
   its palette label).
   The pom's `botmaker.plugin` property names `ExamplePlugin`; the pom's coordinate is the plugin's identity and
   its `<name>` what Studio shows (2026-10-27): the class names neither.
-  `mvn verify` compiles it and runs its 13 tests; `PluginTests.assertDeclared` and `assertListsEveryField` (toolkit) are the
+  `mvn verify` compiles it and runs its 16 tests (`GreetingEditorTest` reads Java, edits it by `Expr` and writes
+  it back through plugin-host's `Exprs`, 2026-12-14); `PluginTests.assertDeclared` and `assertListsEveryField` (toolkit) are the
   host's load checks, run by the plugin's own build.
 - `pom.xml` is both this module's build and the new plugin's pom. Two regions are marked for the copy:
   `<!-- botmaker plugin new: coordinates -->` (replaced by the new plugin's coordinates and name) and
@@ -69,6 +70,7 @@ than a compile error:
 | `botmaker-studio-api` | `compile` | Level 3 puts `@Param` and `@GreetValue` (a `@ManagedMarker`) on a bot's own code, so the bot needs the contract, as the SDK's bots do. Harmless in Studio: `PluginLoader` is parent-first for the contract, and `pom-scopes` accepts both. A plugin that marks no bot code may make it `provided`. |
 | `botmaker-plugin-toolkit` | `compile` | `provided` compiles fine and then `NoClassDefFoundError`s at load, because Studio does not have the toolkit. |
 | `javafx-controls` | `provided` | `compile` puts a second JavaFX in a process that has one. |
+| `botmaker-plugin-host`, `botmaker-java` | `test` (the parent pins only their versions) | `compile` ships the host's grammar and JDT inside the plugin, beside the host's own copy. |
 
 ## Building
 

@@ -100,18 +100,44 @@ The host writes and reads the Java from those parts. Your plugin never parses or
 JavaFX `Node` loads JavaFX the moment it is evaluated. The arrow delays that until Studio draws, and a headless
 host never does. A plain `GreetingEditor::of` does not compile.
 
-The editor is handed the value, never text. `plugin/editors/GreetingEditor.java`:
+The editor is handed the greeting as the bot wrote it, an `Expr`, never text. `plugin/editors/GreetingEditor.java`:
 
 ```java
 public static Node of(ValueContext ctx) {
-    Greeting current = ctx.value(Greeting.class).orElseGet(() -> Greeting.to(""));
-    return Fields.committing(current.who(), "Who to greet",
-            who -> ctx.set(Greeting.to(who).times(current.times())));
+    Expr<Greeting> current = ctx.expression(Greeting.class);
+    // set answers why a write was refused (it would not compile): say it, or the author sees nothing happen.
+    return Fields.committing(who(current), "Who to greet",
+            who -> ctx.set(renamed(current, who)).ifPresent(ctx.services()::status));
 }
 ```
 
-`ctx.value(…)` is empty when the bot's Java is something the host cannot take apart, such as a variable. Building
-an editor never writes and never throws.
+The edit itself is a plain method, so a plain test checks it:
+
+```java
+public static Expr<Greeting> renamed(Expr<Greeting> greeting, String who) {
+    try {
+        return greeting.made(Greeting::to, Expr.of(who));
+    } catch (IllegalArgumentException startsWithNoFactory) {
+        // A constant, a parameter, or Java the host keeps as written: nothing of it to keep, so a new greeting.
+        return Expr.call(Greeting::to, Expr.of(who));
+    }
+}
+```
+
+`made` replaces the factory call and keeps every call after it, so `Greeting.to("world").times(2)` renamed is
+`Greeting.to("Ann").times(2)`, comments and all. Edit the expression, not the object: `ctx.value(…)` gives the
+greeting, which no longer knows the bot wrote `.times(2)` or named a parameter. `has`, `arg`, `set`, `add` and
+`remove` read and change one call each, by method reference (`set(Greeting::times, Expr.of(3))`). Building an editor
+never writes and never throws.
+
+`GreetingEditorTest` reads the Java as Studio would, runs the edit and checks what is written back, with
+`botmaker-plugin-host`'s `Exprs` at `test` scope (the parent pins it):
+
+```java
+String java = "Greeting.to(\"world\").times(2)";
+Expr<Greeting> greeting = Exprs.read(Greeting.class, java);
+assertEquals("Greeting.to(\"Ann\").times(2)", Exprs.write(GreetingEditor.renamed(greeting, "Ann"), java));
+```
 
 ## Level 2: a palette block
 

@@ -62,14 +62,16 @@ do not need.
 **Level 1, a value type** — a value a bot holds and Studio edits.
 
 - `api/Greeting` — the value, a record with a factory `to(who)` and a link `times(n)`, written
-  `Greeting.to("world").times(3)`. Links need no mark: the build records the calls that made each value.
+  `Greeting.to("world").times(3)`. Links need no mark: the host reads a chain by calling its methods.
 - `plugin/types/ExampleTypes` — its one declaration, `PluginType.value(Greeting.class)` and its steps: what a
   new one is, its editor, and how its Java is written (`writtenAs(Greeting::to)`: parameters are paired with
   accessors by name and type, so a rename that breaks a pair fails `mvn verify`). The steps only offer what is
   valid next, so the compiler walks you through a new type. `.types(ExampleTypes.class)` takes what the
   class's `types()` lists, in that order: add a field, then list it.
 - `plugin/editors/GreetingEditor` — what a greeting looks like when clicked. The editor is named
-  `() -> GreetingEditor::of`, with a second arrow, so a host without JavaFX can read the declaration.
+  `() -> GreetingEditor::of`, with a second arrow, so a host without JavaFX can read the declaration. It edits
+  the greeting as the bot wrote it, an `Expr`, so a call it does not touch stays; `GreetingEditorTest` reads Java,
+  edits it and checks what is written back, with `Exprs` (`botmaker-plugin-host`, `test` scope).
 
 **Level 2, a palette block** — a method a bot calls.
 
