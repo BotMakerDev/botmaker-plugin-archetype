@@ -248,7 +248,7 @@ An open set has four kinds, picked by its next step: `of` (constants), `ofEnum` 
 (enums nested in one class) and `ofClasses` (nested classes). Type the field by what the steps return, so the
 compiler offers only what that shape has.
 
-## Two more you will meet
+## Three more you will meet
 
 **A value the bot fills in.** Some values come from a run, such as the last match a search found: a bot holds
 one, but nobody edits it. Declare none in `types`. Name the public static no-argument method in `api/` that
@@ -270,6 +270,21 @@ return ctx.declared(type)
 
 `ctx.declared(…)` is empty on a host older than the method. The editor then shows the value read-only.
 
+**Facts about a type's calls.** When two calls of a chain exclude each other, or one only means something after
+another, say so once in a `CallSchema` constant, and edit through it: `set` takes off what the new call excludes
+and puts it where `after` says. From the SDK:
+
+```java sdk
+public static final CallSchema<Button> BUTTONS = CallSchema.of(Button.class)
+        .exclusive(GESTURE, HOLD)
+        .exclusive(DRAGGED)
+        .after(DRAG_TIME, DRAGGED)
+        .clearedOn(GESTURE, DRAGGED)
+        .clearedOn(HOLD, DRAGGED);
+```
+
+An editor then writes `BUTTONS.set(button, HOLD, Expr.of(hold))` or `BUTTONS.unset(button, drag)`.
+
 ## When a project opens, the log, the changelog and the icon
 
 - **A project opening or closing.** `.onProjectOpened(MySession::open)` takes a method that receives the
@@ -287,6 +302,8 @@ return ctx.declared(type)
 ```bash
 mvn verify                              # the tests in plugin/ExamplePluginTest
 botmaker plugin validate                # what a host checks on load: each type's round trip, headless
+botmaker plugin check                   # what the plugin leaves out of the library: a factory with no shape, …
+botmaker plugin fix                     # writes those gaps' glue; --point <kind> <type> <call>… a CallSchema fact
 botmaker plugin run --project <bot>     # install, pin it in that project and open Studio
 ```
 

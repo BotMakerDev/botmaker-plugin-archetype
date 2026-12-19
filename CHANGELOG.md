@@ -9,6 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- **`DECLARE.md` meets the plugin engine** (plugin engine phase 10): a `CallSchema` for facts about a type's calls,
+  and `botmaker plugin check` and `plugin fix` under *Check it*.
+
 - **The library is plain Java** (plugin engine phase 4): `greeter` depends on nothing, the contract included.
   `ExampleApi` carries no annotation; the plugin's new `ExamplePalette` (`.palette(ExamplePalette.class)`) offers it
   and hides `internalHelper` by method reference. `@GreetValue`, a contract annotation, moved to `greeter-plugin`
