@@ -30,6 +30,12 @@ Dev mode is stored on this computer only (`.botmaker/settings.json`, not in git)
 
 # What is in here
 
+Two modules, as every BotMaker plugin is laid out: the library (the folder named after your plugin, its
+`api` and `internal` packages) is what a bot uses, and `<name>-plugin` (its `plugin` package) is what Studio
+loads. The repository's `pom.xml` holds the version; each module's pom names it as parent. The plugin's identity is
+the plugin module's `groupId:artifactId`, and its artifactId must end in `-plugin` (`botmaker plugin validate`
+refuses one that does not).
+
 Three packages, and the direction between them only goes one way — `plugin` → `internal` → `api`:
 
 ```
@@ -39,7 +45,7 @@ plugin/     the Studio half: the plugin class, types/, editors/, one package per
 ```
 
 `plugin/ExamplePlugin` is the plugin itself, one declaration: `StudioPlugin.declare()` and then each surface
-it fills. Studio finds it through the `botmaker.plugin` property in `pom.xml`, which holds its fully-qualified
+it fills. Studio finds it through the `botmaker.plugin` property in the plugin module's `pom.xml`, which holds its fully-qualified
 name; the pom's `groupId:artifactId` is the plugin's identity and its `<name>` what Studio shows. **If you rename
 or move `ExamplePlugin`, edit that property too** (`botmaker plugin declare` does); the skeleton's test says so if
 you do not.

@@ -27,7 +27,8 @@ public ExamplePlugin() {
   compiler refuses a holder without it or one named on the wrong step.
 - The list's order is the order the host uses: a picker offers types in it, and the first editor that matches
   wins, so narrowest first.
-- Studio finds the class through the `botmaker.plugin` property in `pom.xml`, which Maven copies into the jar.
+- Studio finds the class through the `botmaker.plugin` property in the plugin module's `pom.xml`, which Maven
+  copies into the jar.
   If you rename or move `ExamplePlugin`, edit that property too. `ExamplePluginTest` fails until you do.
 
 The constructor builds nothing. A headless host (`botmaker plugin validate`, the registry's CI) constructs it with

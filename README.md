@@ -20,10 +20,12 @@ and tests exactly the project a newcomer gets.
 
 A plugin that **builds and passes its tests as it stands**, package `com.example.greetings`, named `Greeter`:
 
-- `pom.xml` with the scopes that are easy to get wrong: `botmaker-studio-api` `compile` (level 3 marks the
-  bot's code), `botmaker-plugin-toolkit` `compile`, `javafx-controls` `provided`.
-- the pom's `botmaker.plugin` property, the only way Studio finds the plugin; its `groupId:artifactId` is the
-  plugin's identity and its `<name>` what Studio shows.
+- two modules, as every plugin is laid out (2026-12-19): `greeter`, the library a bot uses (`api`), and
+  `greeter-plugin`, the plugin Studio loads (`plugin`), under the repository's `pom.xml`, which holds the version.
+- `greeter-plugin/pom.xml` with the scopes that are easy to get wrong: `botmaker-studio-api` `compile` (level 3
+  marks the bot's code), `botmaker-plugin-toolkit` `compile`, `javafx-controls` `provided`.
+- that pom's `botmaker.plugin` property, the only way Studio finds the plugin; its `groupId:artifactId` is the
+  plugin's identity (the artifactId ends in `-plugin`) and its `<name>` what Studio shows.
 - One of each thing a plugin does, labelled in the code as levels:
   1. a value type: `api/Greeting`, `plugin/types/ExampleTypes`, `plugin/editors/GreetingEditor`;
   2. a palette block: `api/ExampleApi`, with `api/Greetee` and `plugin/editors/ExampleEditors` for the one

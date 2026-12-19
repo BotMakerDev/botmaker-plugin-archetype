@@ -5,6 +5,16 @@ All notable changes to `botmaker-plugin-archetype`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this module uses
 [semantic versioning](https://semver.org/). `release.sh` refuses to cut a version with no section here.
 
+## [Unreleased]
+
+### Changed
+
+- **The example is two modules** (2026-12-19, the naming standard): `greeter`, the library a bot uses (`api`), and
+  `greeter-plugin`, the plugin (`plugin` and its tests), each
+  `com.github.BotMakerDev.botmaker-plugin-archetype:<module>`, under the repository's pom, which keeps the version
+  and attaches the `template` zip. The zip holds all three poms; `botmaker plugin new` renames the modules after
+  the new plugin (`<name>`, `<name>-plugin`).
+
 ## [0.14.1] — 2026-12-15
 
 ### Changed

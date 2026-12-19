@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      THE LIBRARY — what a bot calls: the plugin's types, its palette blocks and the marker of its managed values.
+      It knows nothing of Studio: no plugin class, no editor, no toolkit, so anyone may use it as a plain jar, and
+      the plugin beside it is what Studio shows of it. Its parent is the repository's pom, for the version and
+      botmaker-plugin-parent's pins; `botmaker plugin new` rewrites the region below with the new plugin's.
+    -->
+    <!-- botmaker plugin new: coordinates -->
+    <parent>
+        <groupId>com.github.BotMakerDev</groupId>
+        <artifactId>botmaker-plugin-archetype</artifactId>
+        <version>0.14.3-SNAPSHOT</version>
+    </parent>
+
+    <groupId>com.github.BotMakerDev.botmaker-plugin-archetype</groupId>
+    <artifactId>greeter</artifactId>
+
+    <name>Greeter (library)</name>
+    <!-- /botmaker plugin new -->
+
+    <dependencies>
+        <!--
+          THE CONTRACT, `provided`, for its annotations only: @Palette and @Hidden say what the palette offers,
+          and @ManagedMarker marks @GreetValue. A bot gets the contract from the plugin, which declares it at
+          `compile`; a plain user of this jar never needs it, since annotations missing at run time are ignored.
+        -->
+        <dependency>
+            <groupId>com.github.BotMakerDev</groupId>
+            <artifactId>botmaker-studio-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- The changelog and the icon are the plugin's, not the library's. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>plugin-files</id>
+                        <phase>none</phase>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

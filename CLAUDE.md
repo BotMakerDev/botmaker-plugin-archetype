@@ -13,17 +13,21 @@ plugin this example is meant to be.
 Velocity templates until 2026-10-19; nothing built them, so the skeleton drifted from the toolkit twice before a
 test caught it, Velocity ate every `##` heading, and the jar could not carry a `.gitignore`. Now:
 
-- `src/main`, `src/test`: the example, package `com.example.greetings`, name `Greeter` (the pom's `<name>` and
-  its palette label).
-  The pom's `botmaker.plugin` property names `ExamplePlugin`; the pom's coordinate is the plugin's identity and
+- **Two modules, the naming standard** (2026-12-19, plan `2026-12-19-sdk-split.md` phase 6): `greeter` is the
+  library (`api`, what a bot uses, no plugin type) and `greeter-plugin` the plugin (`plugin`, its tests), each
+  `com.github.BotMakerDev.botmaker-plugin-archetype:<module>`, JitPack's coordinate for a module. The repository's
+  pom keeps `com.github.BotMakerDev:botmaker-plugin-archetype` and the version, and attaches the `template` zip.
+  Package `com.example.greetings`, name `Greeter` (the plugin pom's `<name>` and its palette label).
+  The plugin pom's `botmaker.plugin` property names `ExamplePlugin`; its coordinate is the plugin's identity and
   its `<name>` what Studio shows (2026-10-27): the class names neither.
   `mvn verify` compiles it and runs its 16 tests (`GreetingEditorTest` reads Java, edits it by `Expr` and writes
   it back through plugin-host's `Exprs`, 2026-12-14); `PluginTests.assertDeclared` and `assertListsEveryField` (toolkit) are the
   host's load checks, run by the plugin's own build.
-- `pom.xml` is both this module's build and the new plugin's pom. Two regions are marked for the copy:
-  `<!-- botmaker plugin new: coordinates -->` (replaced by the new plugin's coordinates and name) and
-  `<!-- botmaker plugin new: drop -->` (removed: the assembly that zips the template). Everything outside them
-  reaches every new plugin, so write it for a plugin author.
+- The three poms are both this repository's build and the new plugin's. Regions are marked for the copy:
+  `<!-- botmaker plugin new: coordinates -->` in each (replaced: the repository's coordinates and name; a module's
+  parent, groupId, artifactId and name), `modules` in the repository's (the new module names), `library` in the
+  plugin's (its dependency on the library) and `drop` in the repository's (removed: the assembly that zips the
+  template). Everything outside them reaches every new plugin, so write it for a plugin author.
 - `src/template/README.md`: the README a new plugin gets. `README.md` at the root is this repository's.
 - `src/template/DECLARE.md`: "Declare a plugin in 10 minutes", the one page an outside author reads. Each
   ```` ```java ```` block is a verbatim quote of `src/main/java` (dedent allowed), checked by `DeclareDocTest`;
@@ -31,11 +35,11 @@ test caught it, Velocity ate every `##` heading, and the jar could not carry a `
   renames its package and `Example…` class names as it does the sources'.
 - `src/template/CHANGELOG.md`: a new plugin's starter changelog (`CHANGELOG.md` at the root is this repository's).
   `icon.png` at the root is this example's icon and every new plugin's default; the parent copies it into the jar.
-- `src/template/minimal/`: what `plugin new --minimal` writes in place of `src/` and the README (a plugin class
-  declaring nothing, its one test); `MinimalTemplateTest` compiles it.
-- `src/assembly/template.xml`: the `template` zip (classifier `template`): the pom, `src/main`, `src/test`
-  without `DeclareDocTest` and `MinimalTemplateTest`, the template README, `DECLARE.md` and `CHANGELOG.md`,
-  `icon.png`, `minimal/`, and `.gitignore` stored as `gitignore`.
+- `src/template/minimal/`: what `plugin new --minimal` writes in place of both modules' `src/` and the README (a
+  plugin class declaring nothing, its one test, an empty `api` package); `MinimalTemplateTest` compiles it.
+- `src/assembly/template.xml`: the `template` zip (classifier `template`): the three poms, `greeter/src`,
+  `greeter-plugin/src` without `DeclareDocTest` and `MinimalTemplateTest`, the template README, `DECLARE.md` and
+  `CHANGELOG.md`, `icon.png`, `minimal/`, and `.gitignore` stored as `gitignore`.
 
 `botmaker-cli` bundles the zip (`maven-dependency-plugin:copy` into its jar) and its `PluginTemplate` renames on
 copy. **The copy finds what to rename by anchors this module keeps**; a template without one is refused:
@@ -45,7 +49,8 @@ copy. **The copy finds what to rename by anchors this module keeps**; a template
 | `com.example.greetings` | every `.java` and `.md`, the pom's `botmaker.plugin`, the source directories | the new package |
 | `Example` before a capital (`ExampleTypes`) | every `.java` and `.md`, file names, the pom's `botmaker.plugin` | the plugin's class prefix (`DiscordNotifierTypes`) |
 | `"Greeter"` (quoted) | `ExampleApi`'s palette label | the plugin name |
-| the two marked regions | `pom.xml` | coordinates; nothing |
+| the marked regions | the three poms | coordinates, modules, the library dependency; nothing |
+| the folders `greeter`, `greeter-plugin` | the zip's paths | `<name>`, `<name>-plugin` (the artifactId less `-plugin`) |
 
 So: never spell the package, the quoted id or the quoted name anywhere they should survive the rename, and keep
 `api` free of `plugin` (the palette label is a literal for that reason). `PluginTemplateTest` in botmaker-cli

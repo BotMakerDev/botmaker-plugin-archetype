@@ -25,8 +25,11 @@ mvn verify
   the sections a bot moves through.
 - `icon.png` — the icon Studio shows beside the plugin's name. Replace it with your own, square, 64 px.
 - `jitpack.yml` and `.jitpack/` — how JitPack builds your tags; `botmaker plugin publish` rewrites them.
-- `pom.xml` — its `<parent>`, `botmaker-plugin-parent`, pins the contract, the toolkit and JavaFX together;
-  `botmaker plugin upgrade` moves it to its newest release. Its `groupId:artifactId` is the plugin's identity, its
-  `<name>` what Studio shows, and its `botmaker.plugin` property the plugin class.
+- `pom.xml` — the repository's: its `<parent>`, `botmaker-plugin-parent`, pins the contract, the toolkit and
+  JavaFX together; `botmaker plugin upgrade` moves it to its newest release. It holds the version and lists the two
+  modules.
+- `<name>/` — the library, what a bot uses (`api`, empty yet). `<name>-plugin/` — the plugin: its pom's
+  `groupId:artifactId` is the plugin's identity (the artifactId ends in `-plugin`), its `<name>` what Studio shows,
+  and its `botmaker.plugin` property the plugin class.
 - A plugin writes to Studio's log through `services.log()`, on the `StudioServices` its steps are handed. Each
   line shows under the plugin in *Plugins & Libraries ▸ Installed ▸ Log*.

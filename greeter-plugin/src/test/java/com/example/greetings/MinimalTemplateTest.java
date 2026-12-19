@@ -16,15 +16,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
- * {@code src/template/minimal} is what {@code botmaker plugin new --minimal} writes in place of {@code src/main} and
- * {@code src/test}. Nothing else in this build compiles it, so this does, against the contract and the toolkit the
+ * {@code src/template/minimal} is what {@code botmaker plugin new --minimal} writes in place of both modules'
+ * {@code src}. Nothing else in this build compiles it, so this does, against the contract and the toolkit the
  * example builds with: the minimal skeleton is a project that compiled, as the full one is.
  *
  * <p>Not part of the template a new plugin gets: the assembly leaves this file out.
  */
 class MinimalTemplateTest {
 
-    private static final Path MINIMAL = Path.of("src/template/minimal/src");
+    /** Run from this module's folder; the variant is the repository's, both modules' sources under it. */
+    private static final Path MINIMAL = Path.of("../src/template/minimal");
 
     @Test
     void the_minimal_skeleton_compiles(@TempDir Path out) throws IOException {

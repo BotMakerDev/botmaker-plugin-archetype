@@ -25,17 +25,20 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class DeclareDocTest {
 
-    private static final Path DOC = Path.of("src/template/DECLARE.md");
-    private static final Path SOURCES = Path.of("src");
+    /** Run from this module's folder: the page is the repository's, and the example is both modules. */
+    private static final Path DOC = Path.of("../src/template/DECLARE.md");
+    private static final List<Path> SOURCES = List.of(Path.of("../greeter/src"), Path.of("src"));
 
     @Test
     void every_java_quote_is_in_the_source() throws IOException {
         List<List<String>> quotes = quotes(Files.readAllLines(DOC));
         assertFalse(quotes.isEmpty(), DOC + " quotes no ```java block");
         List<List<String>> sources = new ArrayList<>();
-        try (Stream<Path> files = Files.walk(SOURCES)) {
-            for (Path file : files.filter(f -> f.toString().endsWith(".java")).toList()) {
-                sources.add(significant(Files.readAllLines(file)));
+        for (Path root : SOURCES) {
+            try (Stream<Path> files = Files.walk(root)) {
+                for (Path file : files.filter(f -> f.toString().endsWith(".java")).toList()) {
+                    sources.add(significant(Files.readAllLines(file)));
+                }
             }
         }
         for (List<String> quote : quotes) {

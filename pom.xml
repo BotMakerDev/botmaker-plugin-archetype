@@ -6,7 +6,7 @@
 
     <!--
       THE PARENT — what this plugin builds against, as one version. It pins the contract, the toolkit and JavaFX
-      together, sets Java 25, and flattens the pom this plugin publishes: the pins written out, the parent
+      together, sets Java 25, and flattens the pom each module publishes: the pins written out, the parent
       dropped, and <properties> kept, so the published pom still names the plugin class. Move it, and the
       contract and toolkit move with it. To build against another contract or toolkit than it pins, set
       botmaker.studioapi.version or botmaker.plugintoolkit.version in <properties> below.
@@ -22,39 +22,38 @@
         <relativePath>../botmaker-plugin-parent/pom.xml</relativePath>
     </parent>
 
-    <!-- botmaker plugin new: coordinates -->
     <!--
-      THIS POM IS TWO THINGS. It builds the example plugin in this repository, and it is the pom a new plugin
-      starts with: `botmaker plugin new` copies it, replacing the region marked `coordinates` with the new
-      plugin's own and deleting the region marked `drop`. Everything else reaches the new plugin as written,
-      so everything else is what a plugin's pom should say. CI builds and tests it here, which is the point:
-      the skeleton a newcomer gets is a project that compiled.
+      THIS POM IS TWO THINGS. It builds the example plugin in this repository, and it is the pom a new plugin's
+      repository starts with: `botmaker plugin new` copies it, replacing the regions marked `coordinates` and
+      `modules` with the new plugin's own and deleting the region marked `drop`. Everything else reaches the new
+      plugin as written, so everything else is what a plugin's repository pom should say. CI builds and tests it
+      here, which is the point: the skeleton a newcomer gets is a project that compiled.
+
+      A PLUGIN IS TWO MODULES (the naming standard, 2026-12-19): the library `<name>`, what a bot calls, and the
+      plugin `<name>-plugin`, what Studio shows of it. JitPack serves each module of a repository as
+      com.github.<owner>.<repo>:<module>:<tag>, the groupId both module poms write. This pom holds the version,
+      which both modules inherit, and keeps the repository's name.
 
       Its upstream versions are this repository's like any other module's: each upstream's -SNAPSHOT on main,
       its released tag on a tag (umbrella docs/refactor/43-real-versions.md). So a plugin made by a released
       `botmaker` pins the contract and toolkit that were released with it.
     -->
+    <!-- botmaker plugin new: coordinates -->
     <groupId>com.github.BotMakerDev</groupId>
     <artifactId>botmaker-plugin-archetype</artifactId>
     <version>0.14.3-SNAPSHOT</version>
 
-    <!-- The name Studio shows for the plugin. -->
-    <name>Greeter</name>
-    <description>
-        The example plugin `botmaker plugin new` copies: a value type, a palette block and a managed value,
-        built and tested as they stand.
-    </description>
+    <name>Greeter (repository)</name>
     <!-- /botmaker plugin new -->
+    <packaging>pom</packaging>
+    <description>A library and the plugin that shows it.</description>
 
-    <properties>
-        <!--
-          The plugin class this jar is. Studio reads it off the pom Maven copies into the jar
-          (META-INF/maven/<groupId>/<artifactId>/pom.xml), so it must be the literal class name: this pom's
-          groupId:artifactId is the plugin's identity and its <name> what Studio shows. Rename or move the
-          class and change it here.
-        -->
-        <botmaker.plugin>com.example.greetings.plugin.ExamplePlugin</botmaker.plugin>
-    </properties>
+    <!-- botmaker plugin new: modules -->
+    <modules>
+        <module>greeter</module>
+        <module>greeter-plugin</module>
+    </modules>
+    <!-- /botmaker plugin new -->
 
     <repositories>
         <!-- BotMaker's modules are published through JitPack, which serves each git tag as
@@ -66,75 +65,34 @@
         </repository>
     </repositories>
 
-    <dependencies>
-        <!--
-          THE CONTRACT — what this plugin implements. `compile`, because a bot needs it too: the welcome
-          parameter Studio writes into a bot carries `@Param` and `@GreetValue`, whose `@ManagedMarker` is a
-          contract class. Studio loads the contract parent-first, so a plugin's copy is never a second set of
-          classes. A plugin that never marks a bot's code (no level 3) may make this `provided`.
-        -->
-        <dependency>
-            <groupId>com.github.BotMakerDev</groupId>
-            <artifactId>botmaker-studio-api</artifactId>
-        </dependency>
-
-        <!--
-          THE WIDGETS — what this plugin compiles against. Ordinary `compile` scope, and that too is
-          deliberate: the toolkit is resolved onto YOUR plugin's classloader, so your version is yours and no
-          other plugin's. Do not mark it `provided`; Studio does not have it.
-        -->
-        <dependency>
-            <groupId>com.github.BotMakerDev</groupId>
-            <artifactId>botmaker-plugin-toolkit</artifactId>
-        </dependency>
-
-        <!--
-          JavaFX, `provided` (the parent says so): a slot editor draws into the host's scene graph, and a second
-          toolkit in a process that already has one does not work.
-        -->
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-controls</artifactId>
-        </dependency>
-
-        <!--
-          What GreetingEditorTest reads a greeting's Java with and writes the edit back with, as Studio would
-          (plugin-host's Exprs), and the host behind Expr.of (botmaker-java). The parent pins their versions.
-          `test` only: your plugin's own code never names them, and Studio is the host at run time.
-        -->
-        <dependency>
-            <groupId>com.github.BotMakerDev</groupId>
-            <artifactId>botmaker-plugin-host</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.github.BotMakerDev</groupId>
-            <artifactId>botmaker-java</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>5.10.2</version>
-            <scope>test</scope>
-        </dependency>
-    </dependencies>
-
     <build>
         <plugins>
+            <!-- Nothing of a plugin's own at the repository's level: its changelog and icon go into the plugin's
+                 jar, which copies them from here (the plugin module's plugin-files, which sets its phase back:
+                 it inherits this none). -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>plugin-files</id>
+                        <phase>none</phase>
+                    </execution>
+                </executions>
+            </plugin>
             <!-- botmaker plugin new: drop -->
             <!--
               The skeleton `botmaker plugin new` copies, as a second artifact (classifier `template`, a zip):
-              this pom, src/main, src/test, the README in src/template, and .gitignore stored as `gitignore`.
-              botmaker-cli bundles the zip at its build; the cli names the dot back on copy, because a jar's
-              default excludes drop a `.gitignore` with no warning (the reason the maven-archetype packaging
+              this pom, both modules' poms and sources, the README in src/template, and .gitignore stored as
+              `gitignore`. botmaker-cli bundles the zip at its build; the cli names the dot back on copy, because a
+              jar's default excludes drop a `.gitignore` with no warning (the reason the maven-archetype packaging
               this module had until 2026-10-19 could never ship one).
             -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
                 <version>3.7.1</version>
+                <inherited>false</inherited>
                 <executions>
                     <execution>
                         <id>template</id>

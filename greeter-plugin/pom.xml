@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      THE PLUGIN — what Studio shows of the library beside it: its types' editors, its managed values, its
+      palette. A plugin's artifactId ends in -plugin (`botmaker plugin validate` refuses one that does not), and
+      this pom's groupId:artifactId is its identity. Its parent is the repository's pom, for the version and
+      botmaker-plugin-parent's pins; `botmaker plugin new` rewrites the region below with the new plugin's.
+    -->
+    <!-- botmaker plugin new: coordinates -->
+    <parent>
+        <groupId>com.github.BotMakerDev</groupId>
+        <artifactId>botmaker-plugin-archetype</artifactId>
+        <version>0.14.3-SNAPSHOT</version>
+    </parent>
+
+    <groupId>com.github.BotMakerDev.botmaker-plugin-archetype</groupId>
+    <artifactId>greeter-plugin</artifactId>
+
+    <!-- The name Studio shows for the plugin. -->
+    <name>Greeter</name>
+    <!-- /botmaker plugin new -->
+    <description>The plugin Studio shows of the library beside it.</description>
+
+    <properties>
+        <!--
+          The plugin class this jar is. Studio reads it off the pom Maven copies into the jar
+          (META-INF/maven/<groupId>/<artifactId>/pom.xml), so it must be the literal class name: this pom's
+          groupId:artifactId is the plugin's identity and its <name> what Studio shows. Rename or move the
+          class and change it here.
+        -->
+        <botmaker.plugin>com.example.greetings.plugin.ExamplePlugin</botmaker.plugin>
+    </properties>
+
+    <dependencies>
+        <!-- THE LIBRARY this plugin shows, at this repository's version. A bot that uses the plugin gets it. -->
+        <!-- botmaker plugin new: library -->
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>greeter</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <!-- /botmaker plugin new -->
+
+        <!--
+          THE CONTRACT — what this plugin implements. `compile`, because a bot needs it too: the welcome
+          parameter Studio writes into a bot carries `@Param` and `@GreetValue`, whose `@ManagedMarker` is a
+          contract class. Studio loads the contract parent-first, so a plugin's copy is never a second set of
+          classes. A plugin that never marks a bot's code (no level 3) may make this `provided`.
+        -->
+        <dependency>
+            <groupId>com.github.BotMakerDev</groupId>
+            <artifactId>botmaker-studio-api</artifactId>
+        </dependency>
+
+        <!--
+          THE WIDGETS — what this plugin compiles against. Ordinary `compile` scope, and that too is
+          deliberate: the toolkit is resolved onto YOUR plugin's classloader, so your version is yours and no
+          other plugin's. Do not mark it `provided`; Studio does not have it.
+        -->
+        <dependency>
+            <groupId>com.github.BotMakerDev</groupId>
+            <artifactId>botmaker-plugin-toolkit</artifactId>
+        </dependency>
+
+        <!--
+          JavaFX, `provided` (the parent says so): a slot editor draws into the host's scene graph, and a second
+          toolkit in a process that already has one does not work.
+        -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+        </dependency>
+
+        <!--
+          What GreetingEditorTest reads a greeting's Java with and writes the edit back with, as Studio would
+          (plugin-host's Exprs), and the host behind Expr.of (botmaker-java). The parent pins their versions.
+          `test` only: your plugin's own code never names them, and Studio is the host at run time.
+        -->
+        <dependency>
+            <groupId>com.github.BotMakerDev</groupId>
+            <artifactId>botmaker-plugin-host</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.github.BotMakerDev</groupId>
+            <artifactId>botmaker-java</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- The parent's plugin-files, pointed at the repository's root: the changelog and the icon are the
+                 repository's, one level above this module. Its phase is set again: the repository's pom turns
+                 it off for itself, and without this line the copy never runs. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>plugin-files</id>
+                        <phase>process-resources</phase>
+                        <configuration>
+                            <target>
+                                <copy file="${project.basedir}/../CHANGELOG.md"
+                                      tofile="${project.build.outputDirectory}/META-INF/botmaker/changelog.md"
+                                      failonerror="false" overwrite="true"/>
+                                <copy file="${project.basedir}/../icon.png"
+                                      tofile="${project.build.outputDirectory}/META-INF/botmaker/icon.png"
+                                      failonerror="false" overwrite="true"/>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
