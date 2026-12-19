@@ -25,7 +25,8 @@ import com.botmaker.plugin.api.StudioPlugin;
  * <p>Each step names the class holding that surface's declarations. The class implements the step's holder
  * interface — {@code TypeHolder}, {@code PaletteHolder}, {@code ValueHolder}, {@code EditorHolder} — whose one method lists what it
  * gives, in the order the host uses: a picker offers types in that order, and the first editor that matches
- * wins. {@code toolbar}, {@code assistant} and {@code onProjectOpened} are there when you need them.
+ * wins. {@code showcase} ({@code plugin/ExampleShowcase}) says what the plugin window's <i>Looks like</i> tab shows
+ * each type holding. {@code toolbar}, {@code assistant} and {@code onProjectOpened} are there when you need them.
  *
  * <p>Studio finds this class through the {@code botmaker.plugin} property of {@code pom.xml}, and knows the
  * plugin by that pom's {@code groupId:artifactId} and shows its {@code <name>}: none of the three is code. If
@@ -43,6 +44,7 @@ public final class ExamplePlugin extends DeclaredPlugin {
                 .types(ExampleTypes.class)
                 .palette(ExamplePalette.class)
                 .values(ExampleValues.class)
-                .editors(ExampleEditors.class));
+                .editors(ExampleEditors.class)
+                .showcase(ExampleShowcase.class));
     }
 }

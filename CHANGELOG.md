@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- **`ExampleShowcase`**: the greeter's `showcase` step, `Greeting.to("World")` in the *Looks like* tab's slot;
+  `DECLARE.md` says what the step is for.
+
 ### Changed
 
 - **`DECLARE.md` meets the plugin engine** (plugin engine phase 10): a `CallSchema` for facts about a type's calls,

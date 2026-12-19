@@ -17,7 +17,8 @@ public ExamplePlugin() {
             .types(ExampleTypes.class)
             .palette(ExamplePalette.class)
             .values(ExampleValues.class)
-            .editors(ExampleEditors.class));
+            .editors(ExampleEditors.class)
+            .showcase(ExampleShowcase.class));
 }
 ```
 
@@ -248,7 +249,7 @@ An open set has four kinds, picked by its next step: `of` (constants), `ofEnum` 
 (enums nested in one class) and `ofClasses` (nested classes). Type the field by what the steps return, so the
 compiler offers only what that shape has.
 
-## Three more you will meet
+## Four more you will meet
 
 **A value the bot fills in.** Some values come from a run, such as the last match a search found: a bot holds
 one, but nobody edits it. Declare none in `types`. Name the public static no-argument method in `api/` that
@@ -284,6 +285,20 @@ public static final CallSchema<Button> BUTTONS = CallSchema.of(Button.class)
 ```
 
 An editor then writes `BUTTONS.set(button, HOLD, Expr.of(hold))` or `BUTTONS.unset(button, drag)`.
+
+**What the *Looks like* tab shows.** Studio's plugin window draws each of your types in a small bot it makes on your
+computer, the showcase, which you never write or commit. The `showcase` step says what it holds: the value a type's
+slot shows (`sample`), and, when your editors read the bot's own files, the constants, classes and resource files
+they list (`constant`, `group`, `resources`). Each expression is built only when Studio writes the showcase:
+
+```java
+private static final Ref.Of1<String, Greeting> TO = Greeting::to;
+
+@Override
+public Showcase showcase() {
+    return Showcase.of().sample(Greeting.class, services -> Expr.call(TO, Expr.of("World")));
+}
+```
 
 ## When a project opens, the log, the changelog and the icon
 

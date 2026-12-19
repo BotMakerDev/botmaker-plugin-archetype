@@ -5,9 +5,11 @@ import com.example.greetings.api.Greeting;
 import com.example.greetings.plugin.editors.ExampleEditors;
 import com.example.greetings.plugin.types.ExampleTypes;
 import com.example.greetings.plugin.values.ExampleValues;
+import com.botmaker.plugin.api.Showcase;
 import com.botmaker.plugin.api.catalog.PaletteCatalog;
 import com.botmaker.plugin.api.slot.SlotEditor;
 import com.botmaker.plugin.api.source.ManagedParam;
+import com.botmaker.plugin.host.Exprs;
 import com.botmaker.plugin.toolkit.testing.PluginTests;
 import com.botmaker.plugin.toolkit.testing.TestContexts;
 import org.junit.jupiter.api.Test;
@@ -66,6 +68,15 @@ class ExamplePluginTest {
     void the_hidden_member_is_not_offered() {
         assertTrue(offers("greet"));
         assertFalse(offers("internalHelper"));
+    }
+
+    @Test
+    void the_showcase_holds_a_greeting_for_the_looks_like_tab() {
+        // Built here with no bot: a step's expression must not need one, since Studio builds it while it writes the
+        // showcase. Exprs (plugin-host, a test dependency) writes it as the showcase will hold it.
+        Showcase.Sample sample = (Showcase.Sample) plugin.showcase().steps().getFirst();
+        assertEquals(Greeting.class, sample.type());
+        assertEquals("Greeting.to(\"World\")", Exprs.write(sample.sample().build(null)));
     }
 
     @Test
