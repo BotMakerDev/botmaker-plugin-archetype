@@ -15,6 +15,7 @@ and **a managed value** the plugin keeps in the bot's own Java. Skip a level you
 public ExamplePlugin() {
     super(StudioPlugin.declare()
             .types(ExampleTypes.class)
+            .palette(ExamplePalette.class)
             .values(ExampleValues.class)
             .editors(ExampleEditors.class));
 }
@@ -22,8 +23,8 @@ public ExamplePlugin() {
 
 - The class names no id and no name: the pom carries both. Studio knows the plugin by `pom.xml`'s
   `groupId:artifactId` and shows its `<name>`.
-- Each step names a holder class. It implements the step's interface (`TypeHolder`, `ValueHolder`,
-  `EditorHolder`), whose one method lists what the class gives. Your IDE's *Implement methods* writes it, and the
+- Each step names a holder class. It implements the step's interface (`TypeHolder`, `PaletteHolder`,
+  `ValueHolder`, `EditorHolder`), whose one method lists what the class gives. Your IDE's *Implement methods* writes it, and the
   compiler refuses a holder without it or one named on the wrong step.
 - The list's order is the order the host uses: a picker offers types in it, and the first editor that matches
   wins, so narrowest first.
@@ -142,15 +143,27 @@ assertEquals("Greeting.to(\"Ann\").times(2)", Exprs.write(GreetingEditor.renamed
 
 ## Level 2: a palette block
 
-`api/ExampleApi.java` carries `@Palette(category = …, categoryLabel = …, icon = …)`. Every `public` method of a
-`@Palette` class is offered in Studio's block palette, and `@Hidden` takes one back out. The plugin class does not
-name it: the host finds every `@Palette` class in the jar.
+`api/ExampleApi.java`, in the library, is plain Java:
 
 ```java
 public static String greet(@Greetee String who) {
     return "Hello, " + who + "!";
 }
 ```
+
+The plugin's `plugin/ExamplePalette.java` offers it, and the plugin class names that holder with
+`.palette(ExamplePalette.class)`. Every `public` method of an offered class is offered in Studio's block palette,
+and `hidden` takes one back out, by method reference:
+
+```java
+return PaletteSteps.of()
+        .offer(ExampleApi.class, Category.of("util", "Greeter"), "👋", "")
+        .hidden((Ref.Of1<String, String>) ExampleApi::internalHelper,
+                "a public method a bot never calls itself");
+```
+
+The same steps label a member (`label`), say which overload leads its name (`byDefault`), offer a member only in
+`main` (`entryPoint`), and name a method whose result the bot holds but nobody edits (`fills`).
 
 An argument of one of your types gets its type's editor. A `String` needs help, because every `String` looks
 alike. `@Greetee` (in `api/`, `RUNTIME` retention) marks the parameter, and `plugin/editors/ExampleEditors.java`
@@ -169,7 +182,8 @@ public List<SlotEditor> editors() {
 ## Level 3: a managed value
 
 A value the plugin keeps in the bot's own Java, here a parameter. Studio writes the field when a bot adds the
-plugin, and finds it again by its mark, never by its name. The mark is `api/GreetValue.java`:
+plugin, and finds it again by its mark, never by its name. The mark is `api/GreetValue.java`, in
+the plugin module, since it is a contract annotation and the library names none:
 
 ```java
 @Documented
@@ -237,12 +251,12 @@ compiler offers only what that shape has.
 ## Two more you will meet
 
 **A value the bot fills in.** Some values come from a run, such as the last match a search found: a bot holds
-one, but nobody edits it. Declare none in `types`. Mark the public static no-argument method in `api/` that
-returns it, and the host declares the type, writes a fresh one as that call, and draws it as a pill. From the SDK:
+one, but nobody edits it. Declare none in `types`. Name the public static no-argument method in `api/` that
+returns it in a `fills` step of your palette holder, and the host declares the type, writes a fresh one as that
+call, and draws it as a pill. From the SDK's palette:
 
 ```java sdk
-@Fills(label = "Picture match")
-public static MatchResult lastMatch() { … }
+.fills(Vision::lastMatch, "Picture match")
 ```
 
 **An editor that needs its own declaration.** An editor that edits a value part by part (a row of numbers for a

@@ -34,11 +34,8 @@ class ExamplePluginTest {
 
     private final ExamplePlugin plugin = new ExamplePlugin();
 
-    /**
-     * The host finds {@code ExampleApi} in this jar by its {@code @Palette} and catalogues it exactly like
-     * this; {@code botmaker plugin validate} runs the real discovery.
-     */
-    private static final PaletteCatalog PALETTE = PaletteCatalog.of(ExampleApi.class);
+    /** The host reads the plugin's palette exactly like this; {@code botmaker plugin validate} asks the same. */
+    private static final PaletteCatalog PALETTE = new ExamplePlugin().catalog();
 
     /**
      * A host finds a plugin only through the {@code botmaker.plugin} property of its pom, so a plugin class

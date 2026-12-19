@@ -17,7 +17,7 @@ import java.util.List;
  *
  * <ol>
  *   <li>{@code fresh(…)} — what a new one starts as ({@code firstConstant()} for an enum; a value the bot
- *       fills in itself is no declaration here, its method in {@code api} carries {@code @Fills});</li>
+ *       fills in itself is no declaration here, its method in {@code api} is named by a {@code fills} step of the palette holder);</li>
  *   <li>{@code editor(…)} — how a person edits one, then optionally {@code preview(…)};</li>
  *   <li>{@code writtenAs…} — how its Java is written: {@code writtenAs(Owner::factory)} for a factory call, as
  *       here, each parameter read by the accessor of the same name and type; {@code writtenAsRecord()} for a

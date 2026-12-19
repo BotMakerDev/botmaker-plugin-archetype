@@ -23,18 +23,11 @@
     <name>Greeter (library)</name>
     <!-- /botmaker plugin new -->
 
-    <dependencies>
-        <!--
-          THE CONTRACT, `provided`, for its annotations only: @Palette and @Hidden say what the palette offers,
-          and @ManagedMarker marks @GreetValue. A bot gets the contract from the plugin, which declares it at
-          `compile`; a plain user of this jar never needs it, since annotations missing at run time are ignored.
-        -->
-        <dependency>
-            <groupId>com.github.BotMakerDev</groupId>
-            <artifactId>botmaker-studio-api</artifactId>
-            <scope>provided</scope>
-        </dependency>
-    </dependencies>
+    <!--
+      NO DEPENDENCY, the contract included: the library is plain Java that any program may use. What Studio's
+      palette offers of it is the plugin module's palette holder, and the mark on a bot's managed value (@GreetValue, a
+      @ManagedMarker) sits in the plugin, which a bot has anyway.
+    -->
 
     <build>
         <plugins>

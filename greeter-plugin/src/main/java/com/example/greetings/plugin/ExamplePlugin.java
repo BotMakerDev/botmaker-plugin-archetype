@@ -14,15 +14,16 @@ import com.botmaker.plugin.api.StudioPlugin;
  * <ol>
  *   <li><b>A value type</b> a bot can hold and Studio edits — {@code api/Greeting}, declared in
  *       {@code plugin/types/ExampleTypes}, drawn by {@code plugin/editors/GreetingEditor};</li>
- *   <li><b>A palette block</b> a bot calls — {@code api/ExampleApi}, which needs no line here: the host finds
- *       every {@code @Palette} class in this jar. {@code @Greetee} and {@code plugin/editors/ExampleEditors}
- *       give one {@code String} argument an editor of its own;</li>
- *   <li><b>A managed value</b> this plugin keeps in the bot's Java — {@code api/GreetValue} marks it,
- *       {@code plugin/values/ExampleValues} declares it.</li>
+ *   <li><b>A palette block</b> a bot calls — the library's {@code api/ExampleApi}, offered by
+ *       {@code plugin/ExamplePalette}. {@code @Greetee} and {@code plugin/editors/ExampleEditors} give one
+ *       {@code String} argument an editor of its own;</li>
+ *   <li><b>A managed value</b> this plugin keeps in the bot's Java — {@code api/GreetValue} marks it (in this
+ *       module, not the library: the mark is a contract annotation), {@code plugin/values/ExampleValues} declares
+ *       it.</li>
  * </ol>
  *
  * <p>Each step names the class holding that surface's declarations. The class implements the step's holder
- * interface — {@code TypeHolder}, {@code ValueHolder}, {@code EditorHolder} — whose one method lists what it
+ * interface — {@code TypeHolder}, {@code PaletteHolder}, {@code ValueHolder}, {@code EditorHolder} — whose one method lists what it
  * gives, in the order the host uses: a picker offers types in that order, and the first editor that matches
  * wins. {@code toolbar}, {@code assistant} and {@code onProjectOpened} are there when you need them.
  *
@@ -40,6 +41,7 @@ public final class ExamplePlugin extends DeclaredPlugin {
     public ExamplePlugin() {
         super(StudioPlugin.declare()
                 .types(ExampleTypes.class)
+                .palette(ExamplePalette.class)
                 .values(ExampleValues.class)
                 .editors(ExampleEditors.class));
     }

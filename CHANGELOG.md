@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- **The library is plain Java** (plugin engine phase 4): `greeter` depends on nothing, the contract included.
+  `ExampleApi` carries no annotation; the plugin's new `ExamplePalette` (`.palette(ExamplePalette.class)`) offers it
+  and hides `internalHelper` by method reference. `@GreetValue`, a contract annotation, moved to `greeter-plugin`
+  under the same name. `DECLARE.md`, the template README and the minimal template say so.
+
 - **The example is two modules** (2026-12-19, the naming standard): `greeter`, the library a bot uses (`api`), and
   `greeter-plugin`, the plugin (`plugin` and its tests), each
   `com.github.BotMakerDev.botmaker-plugin-archetype:<module>`, under the repository's pom, which keeps the version

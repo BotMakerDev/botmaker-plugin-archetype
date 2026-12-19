@@ -48,7 +48,7 @@ copy. **The copy finds what to rename by anchors this module keeps**; a template
 |---|---|---|
 | `com.example.greetings` | every `.java` and `.md`, the pom's `botmaker.plugin`, the source directories | the new package |
 | `Example` before a capital (`ExampleTypes`) | every `.java` and `.md`, file names, the pom's `botmaker.plugin` | the plugin's class prefix (`DiscordNotifierTypes`) |
-| `"Greeter"` (quoted) | `ExampleApi`'s palette label | the plugin name |
+| `"Greeter"` (quoted) | `ExamplePalette`'s category label | the plugin name |
 | the marked regions | the three poms | coordinates, modules, the library dependency; nothing |
 | the folders `greeter`, `greeter-plugin` | the zip's paths | `<name>`, `<name>-plugin` (the artifactId less `-plugin`) |
 

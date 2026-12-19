@@ -7,7 +7,7 @@ import com.botmaker.plugin.api.StudioPlugin;
  * A BotMaker Studio plugin that declares nothing yet.
  *
  * <p>Each surface is one step on {@code declare()}, naming the class that holds it: {@code .types(MyTypes.class)},
- * {@code .values(MyValues.class)}, {@code .editors(MyEditors.class)}, {@code .toolbar(MyToolbar.class)}. The class
+ * {@code .palette(MyPalette.class)}, {@code .values(MyValues.class)}, {@code .editors(MyEditors.class)}, {@code .toolbar(MyToolbar.class)}. The class
  * implements the step's holder interface ({@code TypeHolder}, {@code ValueHolder}, …), whose one method lists what
  * it gives. {@code DECLARE.md} walks through each; {@code botmaker plugin new} without {@code --minimal} makes a
  * plugin that uses three of them.

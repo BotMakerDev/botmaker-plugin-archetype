@@ -81,8 +81,9 @@ do not need.
 
 **Level 2, a palette block** — a method a bot calls.
 
-- `api/ExampleApi` — every `public` method it declares is offered in Studio's block palette; `@Hidden` takes
-  one back out. The plugin class names nothing for it: the host finds every `@Palette` class in the jar.
+- `api/ExampleApi` (the library) and `plugin/ExamplePalette` — the palette offers the class, so every `public`
+  method it declares is offered in Studio's block palette, and `hidden` takes one back out. The library names no
+  Studio type.
 - `api/Greetee`, `plugin/editors/ExampleEditors` — the annotation on `greet`'s parameter and the editor it
   chooses. Only for a `String` (or any type) whose meaning depends on the parameter; a type of your own uses
   its own editor from level 1.
