@@ -16,7 +16,9 @@ test caught it, Velocity ate every `##` heading, and the jar could not carry a `
 - **Two modules, the naming standard** (2026-12-19, plan `2026-12-19-sdk-split.md` phase 6): `greeter` is the
   library (`api`, what a bot uses, no plugin type) and `greeter-plugin` the plugin (`plugin`, its tests), each
   `com.github.BotMakerDev.botmaker-plugin-archetype:<module>`, JitPack's coordinate for a module. The repository's
-  pom keeps `com.github.BotMakerDev:botmaker-plugin-archetype` and the version, and attaches the `template` zip.
+  pom is `com.github.BotMakerDev.botmaker-plugin-archetype:botmaker-plugin-archetype`, holds the version and attaches
+  the `template` zip; its groupId is the one JitPack serves it under (2026-12-21: under `com.github.BotMakerDev` the
+  cli's tag could not resolve the zip of v0.15.0, which stopped that release at the cli).
   Package `com.example.greetings`, name `Greeter` (the plugin pom's `<name>` and its palette label).
   The plugin pom's `botmaker.plugin` property names `ExamplePlugin`; its coordinate is the plugin's identity and
   its `<name>` what Studio shows (2026-10-27): the class names neither.

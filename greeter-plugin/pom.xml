@@ -12,7 +12,7 @@
     -->
     <!-- botmaker plugin new: coordinates -->
     <parent>
-        <groupId>com.github.BotMakerDev</groupId>
+        <groupId>com.github.BotMakerDev.botmaker-plugin-archetype</groupId>
         <artifactId>botmaker-plugin-archetype</artifactId>
         <version>0.15.1-SNAPSHOT</version>
     </parent>
