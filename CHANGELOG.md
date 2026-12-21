@@ -5,7 +5,7 @@ All notable changes to `botmaker-plugin-archetype`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this module uses
 [semantic versioning](https://semver.org/). `release.sh` refuses to cut a version with no section here.
 
-## [Unreleased]
+## [0.15.0] — 2026-12-21
 
 ### Added
 
@@ -27,6 +27,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   `com.github.BotMakerDev.botmaker-plugin-archetype:<module>`, under the repository's pom, which keeps the version
   and attaches the `template` zip. The zip holds all three poms; `botmaker plugin new` renames the modules after
   the new plugin (`<name>`, `<name>-plugin`).
+- Built against botmaker-plugin-parent 0.10.0 (was 0.9.1).
 
 ## [0.14.1] — 2026-12-15
 
