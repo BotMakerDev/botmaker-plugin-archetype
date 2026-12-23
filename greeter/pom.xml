@@ -14,7 +14,7 @@
     <parent>
         <groupId>com.github.BotMakerDev.botmaker-plugin-archetype</groupId>
         <artifactId>botmaker-plugin-archetype</artifactId>
-        <version>0.15.2-SNAPSHOT</version>
+        <version>0.15.2</version>
     </parent>
 
     <groupId>com.github.BotMakerDev.botmaker-plugin-archetype</groupId>

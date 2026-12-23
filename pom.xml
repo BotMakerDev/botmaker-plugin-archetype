@@ -18,7 +18,7 @@
     <parent>
         <groupId>com.github.BotMakerDev</groupId>
         <artifactId>botmaker-plugin-parent</artifactId>
-        <version>0.10.2-SNAPSHOT</version>
+        <version>v0.10.1</version>
         <relativePath>../botmaker-plugin-parent/pom.xml</relativePath>
     </parent>
 
@@ -41,7 +41,7 @@
     <!-- botmaker plugin new: coordinates -->
     <groupId>com.github.BotMakerDev.botmaker-plugin-archetype</groupId>
     <artifactId>botmaker-plugin-archetype</artifactId>
-    <version>0.15.2-SNAPSHOT</version>
+    <version>0.15.2</version>
 
     <name>Greeter (repository)</name>
     <!-- /botmaker plugin new -->
